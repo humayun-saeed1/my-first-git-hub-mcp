@@ -5,7 +5,8 @@ A custom **Model Context Protocol (MCP)** server built with Python and [FastMCP]
 ## Features
 
 - **Automated Repo Management**: Create, list, and delete repositories.
-- **Issue Tracking**: Create issues in any of your repositories.
+- **Issue Tracking**: Create, list, and update issue state.
+- **Repository Insights**: Fetch key repository details.
 - **Dual-Mode Execution**:
   - **Server Mode**: Runs as a standard MCP server via stdio.
   - **CLI Mode**: Allows manual testing of tools from the command line.
@@ -38,7 +39,20 @@ You can run the tools directly using the CLI mode:
 ```powershell
 python my_first_mcp.py list
 python my_first_mcp.py create "my-new-repo"
+python my_first_mcp.py issues "owner-name" "repo-name"
 ```
+
+### MCP Tools
+
+The server exposes these tools:
+
+- `list_repo(limit=10)`
+- `get_repo_details(owner, repo_name)`
+- `create_repo(name, description="", private=True)`
+- `delete_repo(repo_name, owner="")`
+- `create_new_issue(repo_name, title, body, owner="")`
+- `list_open_issues(owner, repo_name, limit=10)`
+- `update_issue_state(owner, repo_name, issue_number, state)`
 
 ### IDE Integration
 To use this with an AI assistant, add it to your `mcp_config.json`:
